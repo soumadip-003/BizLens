@@ -590,8 +590,7 @@ r.get('/orders', wrap(async (req, res) => {
 
          WHERE o.business_id=?
 
-         GROUP BY o.id
-
+        GROUP BY o.id, c.name
          ORDER BY
             o.order_date DESC,
             o.id DESC`,
