@@ -5,4 +5,4 @@
  *
  * Keep database passwords and JWT secrets on the backend only. Never put them here.
  */
-window.BIZLENS_API_URL = '';
+window.BIZLENS_API_URL = 'https://bizlens-api-rxvv.onrender.com';
