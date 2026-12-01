@@ -170,7 +170,7 @@ const [pl] = await db.query(
   if (cur.revenue && cur.expenseRatio > 40) alerts.push({ type: 'High expenses', level: 'warn', text: `Expenses are ${cur.expenseRatio}% of revenue.` });
   pl.forEach(p => {
     if (p.stock < 5) alerts.push({ type: 'Low stock', level: 'warn', text: `${p.name} has only ${p.stock} unit(s) left.` });
-    if (p.selling_price < p.cost_price) alerts.push({ type: 'Pricing', level: 'bad', text: `${p.name} sells below its cost price.` });
+    if (Number(p.selling_price) < Number(p.cost_price)) alerts.push({ type: 'Pricing', level: 'bad', text: `${p.name} sells below its cost price.` });
   });
   products.forEach(p => { if (p.revenue && p.margin < 15) alerts.push({ type: 'Low margin', level: 'warn', text: `${p.name} has a ${p.margin}% margin.` }) });
   if (prev.customers.total && Math.abs(growth.returningRate) >= 10)
