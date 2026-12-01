@@ -7,12 +7,17 @@ const app = express();
 app.disable('x-powered-by');
 
 // Restrict browser access to the configured frontend and local development origins.
+
 const allowedOrigins = new Set([
+  'https://bizlens-9vnt.onrender.com',
   'https://meraj-munshi.github.io',
   'http://localhost:3000',
   'http://127.0.0.1:3000',
-  ...(process.env.FRONTEND_ORIGIN ? process.env.FRONTEND_ORIGIN.split(',').map(v => v.trim()).filter(Boolean) : [])
+  ...(process.env.FRONTEND_ORIGIN
+    ? process.env.FRONTEND_ORIGIN.split(',').map(v => v.trim()).filter(Boolean)
+    : [])
 ]);
+
 app.use((req, res, next) => {
   const origin = req.headers.origin;
   if (origin && allowedOrigins.has(origin)) {
