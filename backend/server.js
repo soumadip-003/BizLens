@@ -47,6 +47,8 @@ app.use((e, req, res, next) => {
 });
 
 const port = Number(process.env.PORT) || 3000;
-const server = app.listen(port, () => console.log(`BizLens running on http://localhost:${port}`));
+const server = app.listen(port, '0.0.0.0', () => {
+  console.log(`BizLens running on port ${port}`);
+});
 const shutdown = async () => { server.close(async () => { await db.end(); process.exit(0) }) };
 process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
