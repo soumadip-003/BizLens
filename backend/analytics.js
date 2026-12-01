@@ -17,6 +17,9 @@ function range(p, from, to) {
 const g = (c, p) => p ? +((c - p) / p * 100).toFixed(1) : null;
 const r2 = n => Math.round((Number(n) || 0) * 100) / 100;
 
+const dateKey = d => d instanceof Date
+  ? d.toISOString().slice(0, 10)
+  : String(d).slice(0, 10);
 function stats(orders, exps, s, e) {
   const cnt = {};
   orders.filter(o => o.d <= e).forEach(o => cnt[o.customer_id] = (cnt[o.customer_id] || 0) + 1);
@@ -55,17 +58,27 @@ async function compute(bid, q = {}) {
    FROM expenses e JOIN expense_categories c ON c.id=e.category_id
    WHERE e.business_id=? AND e.expense_date BETWEEN ? AND ?`, [bid, pStart, end]);
 
-  const exps = expsRaw.map(x => ({ ...x, amount: Number(x.amount) || 0 }));
-  const normalizedOrders = orders.map(o => ({ ...o, rev: Number(o.rev) || 0, cost: Number(o.cost) || 0 }));
+const exps = expsRaw.map(x => ({
+  ...x,
+  d: dateKey(x.d),
+  amount: Number(x.amount) || 0
+}));  
 
-  console.log('[Analytics Date Diagnostic]', {
-  orderDate: orders[0]?.d,
-  orderDateType: typeof orders[0]?.d,
-  isOrderDateObject: orders[0]?.d instanceof Date,
-  expenseDate: expsRaw[0]?.d,
-  expenseDateType: typeof expsRaw[0]?.d,
-  isExpenseDateObject: expsRaw[0]?.d instanceof Date
-});
+const normalizedOrders = orders.map(o => ({
+  ...o,
+  d: dateKey(o.d),
+  rev: Number(o.rev) || 0,
+  cost: Number(o.cost) || 0
+}));
+
+//   console.log('[Analytics Date Diagnostic]', {
+//   orderDate: orders[0]?.d,
+//   orderDateType: typeof orders[0]?.d,
+//   isOrderDateObject: orders[0]?.d instanceof Date,
+//   expenseDate: expsRaw[0]?.d,
+//   expenseDateType: typeof expsRaw[0]?.d,
+//   isExpenseDateObject: expsRaw[0]?.d instanceof Date
+// });
   const cur = stats(normalizedOrders, exps, start, end), prev = stats(normalizedOrders, exps, pStart, pEnd);
   const growth = {
     revenue: g(cur.revenue, prev.revenue), netProfit: g(cur.netProfit, prev.netProfit),
