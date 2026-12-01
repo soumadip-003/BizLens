@@ -57,6 +57,15 @@ async function compute(bid, q = {}) {
 
   const exps = expsRaw.map(x => ({ ...x, amount: Number(x.amount) || 0 }));
   const normalizedOrders = orders.map(o => ({ ...o, rev: Number(o.rev) || 0, cost: Number(o.cost) || 0 }));
+
+  console.log('[Analytics Date Diagnostic]', {
+  orderDate: orders[0]?.d,
+  orderDateType: typeof orders[0]?.d,
+  isOrderDateObject: orders[0]?.d instanceof Date,
+  expenseDate: expsRaw[0]?.d,
+  expenseDateType: typeof expsRaw[0]?.d,
+  isExpenseDateObject: expsRaw[0]?.d instanceof Date
+});
   const cur = stats(normalizedOrders, exps, start, end), prev = stats(normalizedOrders, exps, pStart, pEnd);
   const growth = {
     revenue: g(cur.revenue, prev.revenue), netProfit: g(cur.netProfit, prev.netProfit),
