@@ -4489,12 +4489,12 @@ async function pOrders(el) {
 
 
                         ${rows
-                            .map(o => `
+                            .map((o, index) => `
 
                                 <tr>
 
                                     <td>
-                                        #${o.id}
+                                        #${index + 1}
                                     </td>
 
                                     <td>
