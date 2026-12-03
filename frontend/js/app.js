@@ -4494,7 +4494,7 @@ async function pOrders(el) {
                                 <tr>
 
                                     <td>
-                                        #${index + 1}
+                                        #${rows.length - index}
                                     </td>
 
                                     <td>
