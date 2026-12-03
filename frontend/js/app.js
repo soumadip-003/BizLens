@@ -5339,7 +5339,7 @@ async function pExpenses(el) {
         ]);
 
         const tot = ex.reduce(
-            (a, e) => a + e.amount,
+            (a, e) => a + (Number(e.amount) || 0),
             0
         );
 
